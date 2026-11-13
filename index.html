@@ -8,20 +8,40 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    <!-- html2pdf untuk Ekspor PDF -->
+    <!-- html2pdf & html2canvas untuk Ekspor PDF & Pamflet Gambar -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
-        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f3f4f6; }
+        
+        /* 3D Neumorphic / Soft UI Effects */
+        .neu-card {
+            background: #ffffff;
+            box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.05), -10px -10px 25px rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+        .neu-inset {
+            background: #f8fafc;
+            box-shadow: inset 4px 4px 8px rgba(0, 0, 0, 0.04), inset -4px -4px 8px rgba(255, 255, 255, 0.8);
+        }
+        .neu-button {
+            transition: all 0.2s ease;
+            box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.08), -4px -4px 10px rgba(255, 255, 255, 0.9);
+        }
+        .neu-button:active {
+            box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.1), inset -2px -2px 5px rgba(255, 255, 255, 0.9);
+            transform: scale(0.98);
+        }
     </style>
 </head>
-<body class="bg-emerald-900 min-h-screen text-slate-800">
+<body class="min-h-screen text-slate-800 pb-28">
 
     <!-- ================= 1. HALAMAN LOGIN ================= -->
-    <div id="page-login" class="min-h-screen flex items-center justify-center p-4">
-        <div class="bg-white w-full max-w-sm rounded-[2rem] p-6 shadow-2xl text-center space-y-5 my-auto">
+    <div id="page-login" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900">
+        <div class="neu-card w-full max-w-sm rounded-[2.5rem] p-7 text-center space-y-6 my-auto">
             <div class="flex justify-center pt-2">
-                <div class="w-20 h-20 rounded-full bg-emerald-50 border-2 border-emerald-400/40 p-2 flex items-center justify-center overflow-hidden shadow-inner relative">
+                <div class="w-20 h-20 rounded-full bg-white border-2 border-emerald-400/40 p-2 flex items-center justify-center overflow-hidden shadow-md relative">
                     <img src="./logo.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('icon-fallback-login').classList.remove('hidden');">
                     <div id="icon-fallback-login" class="hidden text-emerald-600">
                         <i data-lucide="book-open" class="w-10 h-10"></i>
@@ -31,7 +51,7 @@
 
             <div class="space-y-1">
                 <h1 class="text-xl font-extrabold text-slate-800 tracking-tight">JAMIYYATUL HUJJAJ</h1>
-                <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wide">ROMBONGAN 06 KLOTER 63 TH 2024</p>
+                <p class="text-[11px] font-bold text-emerald-700 uppercase tracking-wider">ROMBONGAN 06 KLOTER 63 TH 2024</p>
                 <p class="text-xs text-slate-400 font-medium">Kec. Kebonagung, Kab. Demak</p>
             </div>
 
@@ -40,7 +60,7 @@
                     <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">USERNAME / NAMA</label>
                     <div class="relative flex items-center">
                         <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
-                        <input type="text" id="login-username" placeholder="Masukkan nama Anda" required class="w-full pl-10 pr-3 py-3 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50/50">
+                        <input type="text" id="login-username" placeholder="Masukkan nama Anda" required class="w-full pl-10 pr-3 py-3 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none neu-inset">
                     </div>
                 </div>
 
@@ -48,11 +68,11 @@
                     <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">KATA SANDI</label>
                     <div class="relative flex items-center">
                         <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5"></i>
-                        <input type="password" id="login-password" placeholder="Masukkan kata sandi" required class="w-full pl-10 pr-3 py-3 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50/50">
+                        <input type="password" id="login-password" placeholder="Masukkan kata sandi" required class="w-full pl-10 pr-3 py-3 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none neu-inset">
                     </div>
                 </div>
 
-                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 active:scale-[0.98] text-white font-bold py-3.5 rounded-xl text-sm transition shadow-lg shadow-emerald-600/30">
+                <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3.5 rounded-xl text-xs transition shadow-lg shadow-emerald-700/30 neu-button">
                     Masuk Aplikasi
                 </button>
             </form>
@@ -63,71 +83,70 @@
 
 
     <!-- ================= 2. HALAMAN UTAMA APLIKASI ================= -->
-    <div id="page-app" class="hidden min-h-screen bg-slate-50 pb-24">
+    <div id="page-app" class="hidden min-h-screen">
         
-        <header class="bg-gradient-to-b from-emerald-800 to-emerald-900 text-white pt-6 pb-12 px-4 rounded-b-[2.5rem] shadow-md text-center relative">
+        <header class="bg-gradient-to-br from-emerald-800 via-teal-800 to-emerald-950 text-white pt-6 pb-14 px-4 rounded-b-[3rem] shadow-xl text-center relative">
             <div class="flex justify-center mb-2">
-                <div class="w-16 h-16 rounded-full bg-white p-1 shadow-lg border-2 border-emerald-400/30 flex items-center justify-center overflow-hidden relative">
+                <div class="w-16 h-16 rounded-full bg-white p-1 shadow-lg border-2 border-emerald-400/40 flex items-center justify-center overflow-hidden relative">
                     <img src="./logo.png" alt="Logo" class="w-full h-full object-contain" onerror="this.style.display='none'; document.getElementById('icon-fallback-app').classList.remove('hidden');">
                     <div id="icon-fallback-app" class="hidden text-emerald-800">
                         <i data-lucide="book-open" class="w-8 h-8"></i>
                     </div>
                 </div>
             </div>
-            <h1 class="text-base font-extrabold tracking-wide uppercase text-amber-300">JAMIYYATUL HUJJAJ ROMBONGAN 06</h1>
-            <p class="text-xs text-emerald-100 font-medium mt-0.5">Kloter 63 Th 2024 - Kebonagung, Demak</p>
+            <h1 class="text-sm font-extrabold tracking-wider uppercase text-amber-300">JAMIYYATUL HUJJAJ ROMBONGAN 06</h1>
+            <p class="text-[11px] text-emerald-100 font-medium mt-0.5">Kloter 63 Th 2024 - Kebonagung, Demak</p>
             
-            <button onclick="handleLogout()" class="absolute top-4 right-4 bg-emerald-700/60 hover:bg-emerald-700 text-emerald-100 px-3 py-1 rounded-full border border-emerald-500/40 text-[11px] font-semibold flex items-center gap-1 backdrop-blur-sm transition">
+            <button onclick="handleLogout()" class="absolute top-4 right-4 bg-white/10 hover:bg-white/20 text-emerald-100 px-3 py-1.5 rounded-full border border-white/20 text-[11px] font-semibold flex items-center gap-1 backdrop-blur-md transition">
                 <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
                 <span>Keluar</span>
             </button>
         </header>
 
-        <main class="max-w-md mx-auto px-4 -mt-6 space-y-4">
+        <main class="max-w-md mx-auto px-4 -mt-8 space-y-5">
 
             <!-- TAB 1: KEUANGAN -->
             <div id="tab-keuangan" class="space-y-4">
                 <div class="grid grid-cols-2 gap-3">
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <div class="neu-card rounded-2xl p-4 border border-slate-100">
                         <div class="flex items-center space-x-1.5 text-emerald-600 mb-1">
                             <i data-lucide="arrow-down-left" class="w-4 h-4"></i>
-                            <span class="text-xs font-semibold text-slate-500">Pemasukan</span>
+                            <span class="text-[11px] font-semibold text-slate-500">Pemasukan</span>
                         </div>
-                        <p class="text-lg font-bold text-slate-800" id="total-pemasukan">Rp 0</p>
+                        <p class="text-base font-bold text-slate-800" id="total-pemasukan">Rp 0</p>
                     </div>
-                    <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100">
+                    <div class="neu-card rounded-2xl p-4 border border-slate-100">
                         <div class="flex items-center space-x-1.5 text-rose-500 mb-1">
                             <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
-                            <span class="text-xs font-semibold text-slate-500">Pengeluaran</span>
+                            <span class="text-[11px] font-semibold text-slate-500">Pengeluaran</span>
                         </div>
-                        <p class="text-lg font-bold text-slate-800" id="total-pengeluaran">Rp 0</p>
+                        <p class="text-base font-bold text-slate-800" id="total-pengeluaran">Rp 0</p>
                     </div>
                 </div>
 
-                <div class="bg-gradient-to-r from-emerald-800 to-teal-800 text-white rounded-2xl p-5 shadow-lg relative overflow-hidden flex justify-between items-center">
+                <div class="bg-gradient-to-r from-emerald-800 via-teal-800 to-emerald-900 text-white rounded-2xl p-5 shadow-xl relative overflow-hidden flex justify-between items-center border border-emerald-600/30">
                     <div>
-                        <p class="text-xs font-medium text-emerald-200">Sisa Saldo Kas Utama</p>
-                        <h3 class="text-3xl font-extrabold tracking-tight text-amber-300 mt-1" id="total-saldo">Rp 0</h3>
+                        <p class="text-[11px] font-medium text-emerald-200">Sisa Saldo Kas Utama</p>
+                        <h3 class="text-2xl font-extrabold tracking-tight text-amber-300 mt-1" id="total-saldo">Rp 0</h3>
                     </div>
-                    <div class="bg-white/10 p-3 rounded-2xl backdrop-blur-md border border-white/10">
-                        <i data-lucide="wallet" class="w-7 h-7 text-amber-300"></i>
+                    <div class="bg-white/10 p-3 rounded-2xl backdrop-blur-md border border-white/10 shadow-inner">
+                        <i data-lucide="wallet" class="w-6 h-6 text-amber-300"></i>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <div class="neu-card rounded-2xl p-4 border border-slate-100 space-y-3">
                     <div class="flex justify-between items-center border-b border-slate-100 pb-2">
                         <div class="flex items-center space-x-2 text-emerald-700">
                             <i data-lucide="users" class="w-4 h-4"></i>
                             <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">HIGHLIGHT ANGGOTA</h4>
                         </div>
-                        <span class="text-[10px] bg-emerald-50 text-emerald-600 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-100">Online</span>
+                        <span class="text-[10px] bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full font-semibold border border-emerald-200">Online</span>
                     </div>
-
                     <div id="highlight-list" class="space-y-2"></div>
                 </div>
 
                 <!-- Form Tambah Catatan Transaksi -->
-                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <div class="neu-card rounded-2xl p-4 border border-slate-100 space-y-3">
                     <div class="flex items-center space-x-2 text-emerald-700 pb-2 border-b border-slate-100">
                         <i data-lucide="plus-circle" class="w-4 h-4"></i>
                         <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">TAMBAH CATATAN TRANSAKSI</h4>
@@ -137,41 +156,41 @@
                         <div class="grid grid-cols-2 gap-2">
                             <div>
                                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">JENIS</label>
-                                <select id="input-jenis" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50 font-medium">
+                                <select id="input-jenis" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none neu-inset font-medium">
                                     <option value="pemasukan">Pemasukan (+)</option>
                                     <option value="pengeluaran">Pengeluaran (-)</option>
                                 </select>
                             </div>
                             <div>
                                 <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">JUMLAH (RP)</label>
-                                <input type="number" id="input-jumlah" placeholder="0" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50 font-semibold">
+                                <input type="number" id="input-jumlah" placeholder="0" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none neu-inset font-semibold">
                             </div>
                         </div>
 
                         <div>
-                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">NAMA JAMAAH (JIKA ADA)</label>
-                            <input type="text" id="input-nama" placeholder="Contoh: H. Warjo" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50">
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">NAMA JAMAAH</label>
+                            <input type="text" id="input-nama" placeholder="Contoh: H. Warjo" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none neu-inset">
                         </div>
 
                         <div>
                             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">KETERANGAN / KEPERLUAN</label>
-                            <input type="text" id="input-ket" placeholder="Contoh: Pertemuan rutin / Sewa bus" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50">
+                            <input type="text" id="input-ket" placeholder="Contoh: Pertemuan rutin / Sewa bus" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none neu-inset">
                         </div>
 
                         <div>
                             <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">TANGGAL</label>
-                            <input type="date" id="input-tgl" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50">
+                            <input type="date" id="input-tgl" required class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none neu-inset">
                         </div>
 
-                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-xs transition shadow-md flex items-center justify-center space-x-1.5">
+                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-xs transition shadow-md flex items-center justify-center space-x-1.5 neu-button">
                             <i data-lucide="save" class="w-4 h-4"></i>
                             <span>Simpan Transaksi Online</span>
                         </button>
                     </form>
                 </div>
 
-                <!-- Tabel Detail Rekapitulasi Kas -->
-                <div id="content-to-pdf" class="bg-white rounded-2xl p-4 shadow-sm border border-slate-100 space-y-3">
+                <!-- Tabel Riwayat Transaksi -->
+                <div id="content-to-pdf" class="neu-card rounded-2xl p-4 border border-slate-100 space-y-3">
                     <div class="flex justify-between items-center pb-2 border-b border-slate-100">
                         <div class="flex items-center space-x-2 text-emerald-700">
                             <i data-lucide="receipt" class="w-4 h-4"></i>
@@ -184,9 +203,8 @@
 
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse text-black">
->
                             <thead>
-                                <tr class="bg-slate-50 text-[10px] text-slate-400 uppercase border-b border-slate-100">
+                                <tr class="bg-slate-100/80 text-[10px] text-slate-500 uppercase border-b border-slate-200">
                                     <th class="py-2 px-1">Tgl</th>
                                     <th class="py-2 px-1">Uraian</th>
                                     <th class="py-2 px-1 text-right">Jumlah</th>
@@ -197,65 +215,151 @@
                         </table>
                     </div>
                 </div>
-
             </div>
 
-            <!-- TAB 2: JADWAL KUMPULAN -->
+            <!-- TAB 2: JADWAL & PAMFLET -->
             <div id="tab-jadwal" class="hidden space-y-4">
-                <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-4">
+                <div class="neu-card rounded-3xl p-5 border border-slate-100 space-y-4">
                     <div class="flex items-center space-x-2 text-emerald-800">
                         <i data-lucide="calendar-plus" class="w-5 h-5"></i>
-                        <h4 class="text-sm font-extrabold uppercase tracking-wide">TAMBAH JADWAL RUTIN</h4>
+                        <h4 class="text-sm font-extrabold uppercase tracking-wide">BUAT JADWAL & PAMFLET OTOMATIS</h4>
                     </div>
 
-                    <form onsubmit="tambahJadwal(event)" class="space-y-3">
+                    <form onsubmit="buatJadwalDanPamflet(event)" class="space-y-3">
                         <div>
-                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">AGENDA / ACARA</label>
-                            <input type="text" id="jadwal-agenda" placeholder="Contoh: Rutinan Jamiyyatul Hujjaj" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50/50">
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">JUDUL ACARA</label>
+                            <input type="text" id="p-judul" value="Rutinan Jamiyyatul Hujjaj" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl neu-inset font-semibold">
                         </div>
-
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">SUB JUDUL</label>
+                            <input type="text" id="p-sub" value="Rombongan 06 Kloter 63-2024 Kebonagung Demak" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl neu-inset">
+                        </div>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">TANGGAL & JAM</label>
-                                <input type="text" id="jadwal-tgljam" placeholder="Sabtu, 15 Ags 13:00" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50/50">
+                                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">HARI & TANGGAL</label>
+                                <input type="text" id="p-tgl" placeholder="Ahad Pahing 22 Nov 2026" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl neu-inset">
                             </div>
                             <div>
-                                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">LOKASI / TUAN RUMAH</label>
-                                <input type="text" id="jadwal-lokasi" placeholder="Kediaman H. Warjo" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl focus:ring-2 focus:ring-emerald-500 outline-none bg-slate-50/50">
+                                <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">WAKTU</label>
+                                <input type="text" id="p-waktu" placeholder="13:00 - selesai" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl neu-inset">
                             </div>
                         </div>
-
-                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold py-3 rounded-xl text-xs transition shadow-md mt-1">
-                            Tambah Jadwal
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase text-slate-400 mb-1">TEMPAT / TUAN RUMAH</label>
+                            <input type="text" id="p-tempat" placeholder="Kediaman H. Sadeli, Desa Mijen" required class="w-full px-3 py-2.5 text-xs border border-slate-200 rounded-xl neu-inset">
+                        </div>
+                        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-3 rounded-xl text-xs transition shadow-md neu-button">
+                            Generate & Simpan Jadwal Pamflet
                         </button>
                     </form>
                 </div>
 
-                <div id="jadwal-list-container" class="space-y-3"></div>
+                <div id="jadwal-list-container" class="space-y-4"></div>
+            </div>
+
+            <!-- TAB 3: ABSENSI -->
+            <div id="tab-absensi" class="hidden space-y-4">
+                <div class="neu-card rounded-3xl p-5 border border-slate-100 space-y-4">
+                    <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                        <div class="flex items-center space-x-2 text-emerald-800">
+                            <i data-lucide="user-check" class="w-5 h-5"></i>
+                            <h4 class="text-sm font-extrabold uppercase tracking-wide">ABSENSI & REKAP ANGGOTA</h4>
+                        </div>
+                    </div>
+
+                    <!-- Input Tambah Anggota Manual -->
+                    <div class="flex gap-2">
+                        <input type="text" id="input-nama-anggota" placeholder="Nama Anggota Baru..." class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl neu-inset outline-none font-medium">
+                        <button onclick="tambahAnggota()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold neu-button">Tambah</button>
+                    </div>
+
+                    <!-- Tambah Pertemuan Baru -->
+                    <div class="flex gap-2 pt-2">
+                        <input type="text" id="input-nama-pertemuan" placeholder="Nama/Tgl Pertemuan (Cth: Pertemuan 1)" class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl neu-inset outline-none font-medium">
+                        <button onclick="tambahPertemuan()" class="bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-xs font-bold neu-button">+ Pertemuan</button>
+                    </div>
+
+                    <!-- Tabel Absensi -->
+                    <div class="overflow-x-auto pt-2">
+                        <table class="w-full text-left border-collapse text-xs">
+                            <thead>
+                                <tr id="absensi-header" class="bg-slate-100 text-[10px] text-slate-500 uppercase border-b border-slate-200">
+                                    <th class="py-2.5 px-2">Nama Anggota</th>
+                                    <th class="py-2.5 px-2 text-center">H</th>
+                                    <th class="py-2.5 px-2 text-center">I</th>
+                                    <th class="py-2.5 px-2 text-center w-8"></th>
+                                </tr>
+                            </thead>
+                            <tbody id="absensi-body" class="divide-y divide-slate-100 font-medium"></tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
 
         </main>
 
-        <nav class="fixed bottom-0 left-0 right-0 bg-white border-t border-slate-200 py-2 z-50 shadow-lg">
-            <div class="max-w-md mx-auto grid grid-cols-2 gap-2 px-6">
-                <button id="nav-btn-keuangan" onclick="switchTab('keuangan')" class="flex flex-col items-center justify-center space-y-1 text-emerald-600 font-bold text-xs">
-                    <i data-lucide="badge-dollar-sign" class="w-6 h-6"></i>
+        <!-- Bottom Navigation Bar (3 Menu) -->
+        <nav class="fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-md border-t border-slate-200 py-2.5 z-50 shadow-2xl">
+            <div class="max-w-md mx-auto grid grid-cols-3 gap-2 px-4">
+                <button id="nav-btn-keuangan" onclick="switchTab('keuangan')" class="flex flex-col items-center justify-center space-y-1 text-emerald-700 font-bold text-[11px]">
+                    <i data-lucide="badge-dollar-sign" class="w-5 h-5"></i>
                     <span>Keuangan</span>
                 </button>
-                <button id="nav-btn-jadwal" onclick="switchTab('jadwal')" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-emerald-600 font-bold text-xs">
-                    <i data-lucide="calendar-range" class="w-6 h-6"></i>
-                    <span>Jadwal Kumpulan</span>
+                <button id="nav-btn-jadwal" onclick="switchTab('jadwal')" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-emerald-700 font-bold text-[11px]">
+                    <i data-lucide="calendar-range" class="w-5 h-5"></i>
+                    <span>Jadwal & Pamflet</span>
+                </button>
+                <button id="nav-btn-absensi" onclick="switchTab('absensi')" class="flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-emerald-700 font-bold text-[11px]">
+                    <i data-lucide="user-check" class="w-5 h-5"></i>
+                    <span>Absensi</span>
                 </button>
             </div>
         </nav>
     </div>
 
+    <!-- Hidden Container untuk Render Pamflet Gambar -->
+    <div id="pamflet-render-box" style="position:absolute; left:-9999px; top:0; width:600px; background:#f4f1ea; padding:40px; font-family:'Plus Jakarta Sans', sans-serif;">
+        <div style="text-align:center; margin-bottom:20px;">
+            <img id="pf-logo" src="./logo.png" style="width:80px; height:80px; object-fit:contain; margin:0 auto;" crossorigin="anonymous">
+        </div>
+        <div style="background:#ffffff; border:2px solid #047857; border-radius:30px; padding:35px; box-shadow:0 10px 30px rgba(0,0,0,0.08);">
+            <div style="text-align:center; margin-bottom:25px;">
+                <h2 id="pf-title" style="font-size:28px; font-weight:800; color:#064e3b; margin:0; text-transform:uppercase;">Rutinan Jamiyyatul Hujjaj</h2>
+                <div style="display:inline-block; background:#064e3b; color:#ffffff; font-size:12px; font-weight:700; padding:6px 18px; border-radius:20px; margin-top:10px; letter-spacing:0.5px;" id="pf-sub">
+                    Rombongan 06 Kloter 63-2024 Kebonagung Demak
+                </div>
+            </div>
+            <div style="background:#064e3b; border-radius:20px; padding:25px; color:#ffffff; space-y:15px;">
+                <div style="display:flex; align-items:center; margin-bottom:15px;">
+                    <span style="font-size:18px; margin-right:12px;">📅</span>
+                    <div>
+                        <div style="font-size:10px; color:#a7f3d0; text-transform:uppercase; font-weight:bold;">Hari & Tanggal</div>
+                        <div id="pf-tgl" style="font-size:14px; font-weight:700;">Ahad Pahing 22 November 2026</div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center; margin-bottom:15px;">
+                    <span style="font-size:18px; margin-right:12px;">⏰</span>
+                    <div>
+                        <div style="font-size:10px; color:#a7f3d0; text-transform:uppercase; font-weight:bold;">Waktu</div>
+                        <div id="pf-waktu" style="font-size:14px; font-weight:700;">13:00 - selesai</div>
+                    </div>
+                </div>
+                <div style="display:flex; align-items:center;">
+                    <span style="font-size:18px; margin-right:12px;">📍</span>
+                    <div>
+                        <div style="font-size:10px; color:#a7f3d0; text-transform:uppercase; font-weight:bold;">Bertempat di</div>
+                        <div id="pf-tempat" style="font-size:14px; font-weight:700;">Kediaman H. Sadeli, Desa Mijen</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- SDK Firebase Modules -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, push, onValue, remove } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, push, onValue, remove, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
-        // CONFIG FIREBASE ASLI KAMU
         const firebaseConfig = {
           apiKey: "AIzaSyBRd_i3Drmu2luI9FVeopcs8X-vTVI18bA",
           authDomain: "kas-jamiyyatul-hujjaj.firebaseapp.com",
@@ -270,21 +374,21 @@
         const app = initializeApp(firebaseConfig);
         const db = getDatabase(app);
 
-        // Reference Node Realtime
         const kasRef = ref(db, 'transaksi');
         const jadwalRef = ref(db, 'jadwal');
+        const anggotaRef = ref(db, 'anggota');
+        const pertemuanRef = ref(db, 'pertemuan');
+        const absensiRef = ref(db, 'absensi');
 
-        // Render Realtime Transaksi Kas
+        // Realtime Transaksi Kas
         onValue(kasRef, (snapshot) => {
             const data = snapshot.val();
             const tbody = document.getElementById("tabel-body");
             const highlightList = document.getElementById("highlight-list");
-            
             tbody.innerHTML = "";
             highlightList.innerHTML = "";
 
-            let totalMasuk = 0;
-            let totalKeluar = 0;
+            let totalMasuk = 0, totalKeluar = 0;
 
             if (data) {
                 Object.keys(data).forEach((key) => {
@@ -292,22 +396,19 @@
                     let jml = parseInt(item.jumlah);
                     if (item.jenis === "pemasukan") {
                         totalMasuk += jml;
-                        let hRow = `<div class="flex justify-between items-center bg-emerald-50/60 px-3 py-2 rounded-xl">
+                        highlightList.innerHTML += `<div class="flex justify-between items-center bg-emerald-50/70 px-3 py-2 rounded-xl border border-emerald-100">
                             <div class="flex items-center space-x-2">
                                 <i data-lucide="user-check" class="w-4 h-4 text-emerald-600"></i>
                                 <span class="text-xs font-semibold text-slate-700">${item.nama}</span>
                             </div>
                             <span class="text-xs font-bold text-emerald-800">${formatRp(jml)}</span>
                         </div>`;
-                        highlightList.innerHTML += hRow;
                     } else {
                         totalKeluar += jml;
                     }
 
-                    let btnHapus = `<td class="py-2 px-1 text-center"><button onclick="window.hapusData('${key}')" class="text-red-500 hover:text-red-700"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>`;
-
-                    let row = `<tr>
-                        <td class="py-2.5 px-1 whitespace-nowrap text-[10px] text-slate-400 font-medium">${formatTgl(item.tgl)}</td>
+                    tbody.innerHTML += `<tr>
+                        <td class="py-2.5 px-1 text-[10px] text-slate-400 font-medium">${formatTgl(item.tgl)}</td>
                         <td class="py-2.5 px-1">
                             <span class="font-semibold text-slate-800 block leading-tight">${item.nama}</span>
                             <span class="text-[10px] text-slate-400 block">${item.ket || '-'}</span>
@@ -315,21 +416,19 @@
                         <td class="py-2.5 px-1 text-right font-bold whitespace-nowrap ${item.jenis === 'pemasukan' ? 'text-emerald-600' : 'text-rose-500'}">
                             ${item.jenis === 'pemasukan' ? '+' : '-'} ${formatRp(jml)}
                         </td>
-                        ${btnHapus}
+                        <td class="py-2.5 px-1 text-center"><button onclick="window.hapusData('${key}')" class="text-red-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
                     </tr>`;
-                    tbody.innerHTML += row;
                 });
             }
 
-            let saldo = totalMasuk - totalKeluar;
             document.getElementById("total-pemasukan").innerText = formatRp(totalMasuk);
             document.getElementById("total-pengeluaran").innerText = formatRp(totalKeluar);
-            document.getElementById("total-saldo").innerText = formatRp(saldo);
+            document.getElementById("total-saldo").innerText = formatRp(totalMasuk - totalKeluar);
             document.getElementById("input-tgl").valueAsDate = new Date();
             lucide.createIcons();
         });
 
-        // Render Realtime Jadwal
+        // Realtime Jadwal
         onValue(jadwalRef, (snapshot) => {
             const data = snapshot.val();
             const listContainer = document.getElementById("jadwal-list-container");
@@ -338,41 +437,36 @@
             if (data) {
                 Object.keys(data).forEach((key) => {
                     const item = data[key];
-                    let card = `
-                    <div class="bg-white rounded-3xl p-5 shadow-sm border border-slate-100 space-y-3 relative">
+                    listContainer.innerHTML += `
+                    <div class="neu-card rounded-3xl p-5 border border-slate-100 space-y-3 relative">
                         <div class="flex justify-between items-start">
-                            <h4 class="text-base font-extrabold text-slate-800 pr-2">${item.agenda}</h4>
+                            <h4 class="text-base font-extrabold text-slate-800 pr-2">${item.judul}</h4>
                             <div class="flex items-center space-x-2">
-                                <span class="bg-amber-100/80 text-amber-800 text-[10px] font-bold px-3 py-1 rounded-full">Rutin</span>
-                                <button onclick="window.hapusJadwal('${key}')" class="text-slate-300 hover:text-red-500 transition">
-                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                                </button>
+                                <span class="bg-amber-100 text-amber-800 text-[10px] font-bold px-3 py-1 rounded-full">Rutin</span>
+                                <button onclick="window.hapusJadwal('${key}')" class="text-slate-300 hover:text-red-500 transition"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                             </div>
                         </div>
-
                         <div class="space-y-1.5 text-xs text-slate-600">
-                            <div class="flex items-center space-x-2">
-                                <i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i>
-                                <span class="font-medium">${item.tgljam}</span>
-                            </div>
-                            <div class="flex items-center space-x-2">
-                                <i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i>
-                                <span class="font-medium">${item.lokasi}</span>
-                            </div>
+                            <div class="flex items-center space-x-2"><i data-lucide="building" class="w-4 h-4 text-emerald-600"></i><span class="font-medium">${item.sub}</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="clock" class="w-4 h-4 text-emerald-600"></i><span class="font-medium">${item.tgl} | ${item.waktu}</span></div>
+                            <div class="flex items-center space-x-2"><i data-lucide="map-pin" class="w-4 h-4 text-emerald-600"></i><span class="font-medium">${item.tempat}</span></div>
                         </div>
-
-                        <div class="pt-2 border-t border-slate-100 text-[11px] text-slate-400 italic">
-                            Informasi Kumpulan Jamiyyatul Hujjaj
-                        </div>
+                        <button onclick="downloadPamfletCard('${item.judul}','${item.sub}','${item.tgl}','${item.waktu}','${item.tempat}')" class="w-full bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold py-2.5 rounded-xl text-xs transition flex items-center justify-center space-x-1.5 border border-emerald-200">
+                            <i data-lucide="download" class="w-4 h-4"></i><span>Download Pamflet Gambar</span>
+                        </button>
                     </div>`;
-                    listContainer.innerHTML += card;
                 });
             }
             lucide.createIcons();
         });
 
-        // Fungsi Tambah Data ke Firebase
-        window.tambahTransaksi = function(e) {
+        // Realtime Absensi
+        let globalAnggota = {}, globalPertemuan = {}, globalAbsen = {};
+        onValue(anggotaRef, (snap) => { globalAnggota = snap.val() || {}; renderAbsensiTable(); });
+        onValue(pertemuanRef, (snap) => { globalPertemuan = snap.val() || {}; renderAbsensiTable(); });
+        onValue(absensiRef, (snap) => { globalAbsen = snap.val() || {}; renderAbsensiTable(); });
+
+        window.tambahTransaksi = (e) => {
             e.preventDefault();
             push(kasRef, {
                 tgl: document.getElementById("input-tgl").value,
@@ -386,29 +480,95 @@
             document.getElementById("input-ket").value = "";
         };
 
-        window.tambahJadwal = function(e) {
+        window.buatJadwalDanPamflet = (e) => {
             e.preventDefault();
             push(jadwalRef, {
-                agenda: document.getElementById("jadwal-agenda").value,
-                tgljam: document.getElementById("jadwal-tgljam").value,
-                lokasi: document.getElementById("jadwal-lokasi").value
+                judul: document.getElementById("p-judul").value,
+                sub: document.getElementById("p-sub").value,
+                tgl: document.getElementById("p-tgl").value,
+                waktu: document.getElementById("p-waktu").value,
+                tempat: document.getElementById("p-tempat").value
             });
-            document.getElementById("jadwal-agenda").value = "";
-            document.getElementById("jadwal-tgljam").value = "";
-            document.getElementById("jadwal-lokasi").value = "";
+            alert("Jadwal & Pamflet berhasil dibuat dan disimpan!");
+            switchTab('jadwal');
         };
 
-        window.hapusData = function(key) {
-            if(confirm("Hapus transaksi ini?")) {
-                remove(ref(db, 'transaksi/' + key));
-            }
+        window.tambahAnggota = () => {
+            let nama = document.getElementById("input-nama-anggota").value.trim();
+            if(!nama) return;
+            push(anggotaRef, { nama });
+            document.getElementById("input-nama-anggota").value = "";
         };
 
-        window.hapusJadwal = function(key) {
-            if(confirm("Hapus jadwal ini?")) {
-                remove(ref(db, 'jadwal/' + key));
-            }
+        window.tambahPertemuan = () => {
+            let namaP = document.getElementById("input-nama-pertemuan").value.trim();
+            if(!namaP) return;
+            push(pertemuanRef, { nama: namaP });
+            document.getElementById("input-nama-pertemuan").value = "";
         };
+
+        window.toggleHadir = (anggotaId, pertemuanId, status) => {
+            const path = `absensi/${anggotaId}/${pertemuanId}`;
+            let current = globalAbsen[anggotaId]?.[pertemuanId];
+            let newVal = (current === status) ? null : status;
+            set(ref(db, path), newVal);
+        };
+
+        window.hapusAnggota = (key) => { if(confirm("Hapus anggota ini?")) remove(ref(db, 'anggota/' + key)); };
+        window.hapusPertemuan = (key) => { if(confirm("Hapus kolom pertemuan ini?")) remove(ref(db, 'pertemuan/' + key)); };
+        window.hapusData = (key) => { if(confirm("Hapus transaksi ini?")) remove(ref(db, 'transaksi/' + key)); };
+        window.hapusJadwal = (key) => { if(confirm("Hapus jadwal ini?")) remove(ref(db, 'jadwal/' + key)); };
+
+        function renderAbsensiTable() {
+            const headerTr = document.getElementById("absensi-header");
+            const bodyTbl = document.getElementById("absensi-body");
+            
+            let pKeys = Object.keys(globalPertemuan);
+            
+            // Build Header
+            let hHtml = `<th class="py-2.5 px-2">Nama Anggota</th>`;
+            pKeys.forEach(pk => {
+                let p = globalPertemuan[pk];
+                hHtml += `<th class="py-2.5 px-1 text-center whitespace-nowrap">${p.nama} <button onclick="window.hapusPertemuan('${pk}')" class="text-red-400">×</button></th>`;
+            });
+            hHtml += `<th class="py-2.5 px-2 text-center">H</th><th class="py-2.5 px-2 text-center">I</th><th class="py-2.5 px-2 text-center"></th>`;
+            headerTr.innerHTML = hHtml;
+
+            // Build Body
+            let bHtml = "";
+            let aKeys = Object.keys(globalAnggota);
+            if(aKeys.length === 0) {
+                bodyTbl.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-slate-400">Belum ada data anggota.</td></tr>`;
+                return;
+            }
+
+            aKeys.forEach(ak => {
+                let anggota = globalAnggota[ak];
+                let totalH = 0, totalI = 0;
+
+                bHtml += `<tr><td class="py-2.5 px-2 font-bold text-slate-700 whitespace-nowrap">${anggota.nama}</td>`;
+                
+                pKeys.forEach(pk => {
+                    let status = globalAbsen[ak]?.[pk];
+                    if(status === 'H') totalH++;
+                    if(status === 'I') totalI++;
+
+                    bHtml += `<td class="py-2.5 px-1 text-center">
+                        <div class="flex justify-center gap-1">
+                            <button onclick="window.toggleHadir('${ak}','${pk}','H')" class="w-5 h-5 rounded text-[10px] font-bold ${status === 'H' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-100 text-slate-400'}">H</button>
+                            <button onclick="window.toggleHadir('${ak}','${pk}','I')" class="w-5 h-5 rounded text-[10px] font-bold ${status === 'I' ? 'bg-amber-500 text-white shadow' : 'bg-slate-100 text-slate-400'}">I</button>
+                        </div>
+                    </td>`;
+                });
+
+                bHtml += `<td class="py-2.5 px-2 text-center font-extrabold text-emerald-700">${totalH}</td>`;
+                bHtml += `<td class="py-2.5 px-2 text-center font-extrabold text-amber-600">${totalI}</td>`;
+                bHtml += `<td class="py-2.5 px-2 text-center"><button onclick="window.hapusAnggota('${ak}')" class="text-red-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>`;
+                bHtml += `</tr>`;
+            });
+            bodyTbl.innerHTML = bHtml;
+            lucide.createIcons();
+        }
     </script>
 
     <script>
@@ -424,57 +584,52 @@
         }
 
         function switchTab(tabName) {
-            const tabKeuangan = document.getElementById("tab-keuangan");
-            const tabJadwal = document.getElementById("tab-jadwal");
-            const btnKeuangan = document.getElementById("nav-btn-keuangan");
-            const btnJadwal = document.getElementById("nav-btn-jadwal");
-
-            if (tabName === 'keuangan') {
-                tabKeuangan.classList.remove("hidden");
-                tabJadwal.classList.add("hidden");
-                btnKeuangan.className = "flex flex-col items-center justify-center space-y-1 text-emerald-600 font-bold text-xs";
-                btnJadwal.className = "flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-emerald-600 font-bold text-xs";
-            } else {
-                tabKeuangan.classList.add("hidden");
-                tabJadwal.classList.remove("hidden");
-                btnJadwal.className = "flex flex-col items-center justify-center space-y-1 text-emerald-600 font-bold text-xs";
-                btnKeuangan.className = "flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-emerald-600 font-bold text-xs";
-            }
+            const tabs = ['keuangan', 'jadwal', 'absensi'];
+            tabs.forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add("hidden");
+                document.getElementById(`nav-btn-${t}`).className = "flex flex-col items-center justify-center space-y-1 text-slate-400 hover:text-emerald-700 font-bold text-[11px]";
+            });
+            document.getElementById(`tab-${tabName}`).classList.remove("hidden");
+            document.getElementById(`nav-btn-${tabName}`).className = "flex flex-col items-center justify-center space-y-1 text-emerald-700 font-bold text-[11px]";
         }
 
-        function formatRp(angka) {
-            return "Rp " + angka.toLocaleString("id-ID");
-        }
-
+        function formatRp(angka) { return "Rp " + angka.toLocaleString("id-ID"); }
         function formatTgl(str) {
             if(!str) return "-";
             let d = new Date(str);
             return isNaN(d) ? str : d.toLocaleDateString("id-ID", { day: '2-digit', month: '2-digit' });
         }
 
-                function unduhPDF() {
+        function unduhPDF() {
             const element = document.getElementById('content-to-pdf');
-            
-            // Tambahkan style khusus sementara agar teks terlihat hitam tegas saat di-render ke PDF
             const opt = {
-                margin:       [10, 10, 10, 10],
-                filename:     'Laporan_Kas_Jamiyyatul_Hujjaj.pdf',
-                image:        { type: 'jpeg', quality: 0.98 },
-                html2canvas:  { 
-                    scale: 2, 
-                    useCORS: true,
-                    logging: false,
-                    backgroundColor: '#ffffff'
-                },
-                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                margin: [10, 10, 10, 10],
+                filename: 'Laporan_Kas_Jamiyyatul_Hujjaj.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
             };
-
-            // Proses pembuatan PDF
-            html2pdf().set(opt).from(element).toPdf().get('pdf').then(function (pdf) {
-                // PDF berhasil diproses
-            }).save();
+            html2pdf().set(opt).from(element).save();
         }
 
+        function downloadPamfletCard(judul, sub, tgl, waktu, tempat) {
+            document.getElementById('pf-title').innerText = judul;
+            document.getElementById('pf-sub').innerText = sub;
+            document.getElementById('pf-tgl').innerText = tgl;
+            document.getElementById('pf-waktu').innerText = waktu;
+            document.getElementById('pf-tempat').innerText = tempat;
+
+            const box = document.getElementById('pamflet-render-box');
+            box.style.left = '0px';
+
+            html2canvas(box, { scale: 2, useCORS: true }).then(canvas => {
+                box.style.left = '-9999px';
+                let link = document.createElement('a');
+                link.download = 'Pamflet_Rutinan_Jamiyyatul_Hujjaj.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
 
         lucide.createIcons();
     </script>
