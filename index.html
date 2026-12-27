@@ -257,7 +257,7 @@
                 <div id="jadwal-list-container" class="space-y-4"></div>
             </div>
 
-            <!-- TAB 3: ABSENSI -->
+            <!-- TAB 3: ABSENSI (MODE PERTEMUAN AKTIF) -->
             <div id="tab-absensi" class="hidden space-y-4">
                 <div class="neu-card rounded-3xl p-5 border border-slate-100 space-y-4">
                     <div class="flex justify-between items-center border-b border-slate-100 pb-3">
@@ -265,33 +265,111 @@
                             <i data-lucide="user-check" class="w-5 h-5"></i>
                             <h4 class="text-sm font-extrabold uppercase tracking-wide">ABSENSI & REKAP ANGGOTA</h4>
                         </div>
+                        <span id="absen-total-badge" class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200">0 Anggota</span>
                     </div>
 
-                    <!-- Input Tambah Anggota Manual -->
-                    <div class="flex gap-2">
-                        <input type="text" id="input-nama-anggota" placeholder="Nama Anggota Baru..." class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl neu-inset outline-none font-medium">
-                        <button onclick="tambahAnggota()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold neu-button">Tambah</button>
+                    <!-- Sub-tab: Absensi Aktif vs Rekap -->
+                    <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-xl">
+                        <button id="subtab-absen-btn" onclick="switchAbsensiSubtab('aktif')" class="py-2 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition">
+                            Absen Pertemuan
+                        </button>
+                        <button id="subtab-rekap-btn" onclick="switchAbsensiSubtab('rekap')" class="py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-emerald-700 transition">
+                            Rekap & WA
+                        </button>
                     </div>
 
-                    <!-- Tambah Pertemuan Baru -->
-                    <div class="flex gap-2 pt-2">
-                        <input type="text" id="input-nama-pertemuan" placeholder="Nama/Tgl Pertemuan (Cth: Pertemuan 1)" class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl neu-inset outline-none font-medium">
-                        <button onclick="tambahPertemuan()" class="bg-teal-700 hover:bg-teal-800 text-white px-4 py-2 rounded-xl text-xs font-bold neu-button">+ Pertemuan</button>
+                    <!-- === SUBTAB 1: MODE PERTEMUAN AKTIF === -->
+                    <div id="absensi-view-aktif" class="space-y-3">
+                        <!-- Pilih Pertemuan Aktif -->
+                        <div class="bg-emerald-50/70 border border-emerald-100 rounded-2xl p-3 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <button onclick="gantiPertemuanArah(-1)" class="w-8 h-8 rounded-lg bg-white border border-emerald-200 text-emerald-700 flex items-center justify-center shadow-sm active:scale-95">
+                                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                                </button>
+                                <select id="select-pertemuan-aktif" onchange="pilihPertemuanAktif(this.value)" class="flex-1 bg-white border border-emerald-200 rounded-xl px-3 py-2 text-xs font-extrabold text-emerald-900 outline-none text-center"></select>
+                                <button onclick="gantiPertemuanArah(1)" class="w-8 h-8 rounded-lg bg-white border border-emerald-200 text-emerald-700 flex items-center justify-center shadow-sm active:scale-95">
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Ringkasan Cepat Pertemuan Aktif -->
+                            <div class="grid grid-cols-3 gap-2 text-center pt-1">
+                                <div class="bg-white rounded-xl py-1.5 border border-emerald-100">
+                                    <span class="block text-[9px] font-bold text-slate-400 uppercase">Hadir</span>
+                                    <span id="stat-hadir-aktif" class="text-sm font-extrabold text-emerald-700">0</span>
+                                </div>
+                                <div class="bg-white rounded-xl py-1.5 border border-amber-100">
+                                    <span class="block text-[9px] font-bold text-slate-400 uppercase">Izin</span>
+                                    <span id="stat-izin-aktif" class="text-sm font-extrabold text-amber-600">0</span>
+                                </div>
+                                <div class="bg-white rounded-xl py-1.5 border border-slate-200">
+                                    <span class="block text-[9px] font-bold text-slate-400 uppercase">Belum</span>
+                                    <span id="stat-belum-aktif" class="text-sm font-extrabold text-slate-600">0</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-2 pt-1">
+                                <button onclick="tandaiHadirSemua()" class="flex-1 bg-emerald-700 hover:bg-emerald-800 text-white py-2 rounded-xl text-[11px] font-bold shadow-sm transition">
+                                    ✓ Hadir Semua (Yng Belum)
+                                </button>
+                                <button onclick="hapusPertemuanAktif()" class="px-3 bg-white hover:bg-rose-50 text-rose-500 border border-rose-200 rounded-xl text-[11px] font-bold transition" title="Hapus Pertemuan Ini">
+                                    <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Search & Filter -->
+                        <div class="space-y-2">
+                            <div class="relative flex items-center">
+                                <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute left-3"></i>
+                                <input type="text" id="absen-search" oninput="renderAbsensiUI()" placeholder="Cari nama anggota..." class="w-full pl-8 pr-3 py-2 text-xs border border-slate-200 rounded-xl neu-inset outline-none">
+                            </div>
+                            <div class="flex gap-1.5 overflow-x-auto pb-1">
+                                <button onclick="setAbsenFilter('all')" id="filter-all" class="px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-700 text-white whitespace-nowrap">Semua</button>
+                                <button onclick="setAbsenFilter('belum')" id="filter-belum" class="px-3 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap">Belum</button>
+                                <button onclick="setAbsenFilter('H')" id="filter-H" class="px-3 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap">Hadir</button>
+                                <button onclick="setAbsenFilter('I')" id="filter-I" class="px-3 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap">Izin</button>
+                            </div>
+                        </div>
+
+                        <!-- Daftar Kartu Anggota (Tanpa Scroll Samping) -->
+                        <div id="absensi-card-list" class="space-y-2 pt-1"></div>
+
+                        <!-- Form Tambah Anggota & Pertemuan (Rapi di Bawah) -->
+                        <div class="pt-3 border-t border-slate-100 space-y-2.5">
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Kelola Data</p>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-nama-anggota" placeholder="Nama Anggota Baru..." class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl neu-inset outline-none font-medium">
+                                <button onclick="tambahAnggota()" class="bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-xs font-bold neu-button whitespace-nowrap">+ Anggota</button>
+                            </div>
+                            <div class="flex gap-2">
+                                <input type="text" id="input-nama-pertemuan" placeholder="Nama/Tgl Pertemuan (Cth: 24JAN27)" class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl neu-inset outline-none font-medium">
+                                <button onclick="tambahPertemuan()" class="bg-teal-700 hover:bg-teal-800 text-white px-3.5 py-2 rounded-xl text-xs font-bold neu-button whitespace-nowrap">+ Pertemuan</button>
+                            </div>
+                        </div>
                     </div>
 
-                    <!-- Tabel Absensi -->
-                    <div class="overflow-x-auto pt-2">
-                        <table class="w-full text-left border-collapse text-xs">
-                            <thead>
-                                <tr id="absensi-header" class="bg-slate-100 text-[10px] text-slate-500 uppercase border-b border-slate-200">
-                                    <th class="py-2.5 px-2">Nama Anggota</th>
-                                    <th class="py-2.5 px-2 text-center">H</th>
-                                    <th class="py-2.5 px-2 text-center">I</th>
-                                    <th class="py-2.5 px-2 text-center w-8"></th>
-                                </tr>
-                            </thead>
-                            <tbody id="absensi-body" class="divide-y divide-slate-100 font-medium"></tbody>
-                        </table>
+                    <!-- === SUBTAB 2: REKAP & SALIN WA === -->
+                    <div id="absensi-view-rekap" class="hidden space-y-3">
+                        <button onclick="salinRekapWA()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition neu-button">
+                            <i data-lucide="copy" class="w-4 h-4"></i>
+                            <span>Salin Rekap Pertemuan ke WA</span>
+                        </button>
+
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-xs">
+                                <thead>
+                                    <tr class="bg-slate-100 text-[10px] text-slate-500 uppercase border-b border-slate-200">
+                                        <th class="py-2 px-2">Nama Anggota</th>
+                                        <th class="py-2 px-1 text-center">H</th>
+                                        <th class="py-2 px-1 text-center">I</th>
+                                        <th class="py-2 px-1 text-center">%</th>
+                                        <th class="py-2 px-1 text-center w-8"></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="absensi-rekap-body" class="divide-y divide-slate-100 font-medium"></tbody>
+                            </table>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -358,7 +436,7 @@
     <!-- SDK Firebase Modules -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, push, onValue, remove, set } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+        import { getDatabase, ref, push, onValue, remove, set, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         const firebaseConfig = {
           apiKey: "AIzaSyBRd_i3Drmu2luI9FVeopcs8X-vTVI18bA",
@@ -460,11 +538,23 @@
             lucide.createIcons();
         });
 
-        // Realtime Absensi
+        // Realtime Absensi (Mode Pertemuan Aktif)
         let globalAnggota = {}, globalPertemuan = {}, globalAbsen = {};
-        onValue(anggotaRef, (snap) => { globalAnggota = snap.val() || {}; renderAbsensiTable(); });
-        onValue(pertemuanRef, (snap) => { globalPertemuan = snap.val() || {}; renderAbsensiTable(); });
-        onValue(absensiRef, (snap) => { globalAbsen = snap.val() || {}; renderAbsensiTable(); });
+        let activePertemuanId = null;
+        let currentFilter = 'all';
+
+        onValue(anggotaRef, (snap) => { globalAnggota = snap.val() || {}; renderAbsensiUI(); });
+        onValue(pertemuanRef, (snap) => {
+            globalPertemuan = snap.val() || {};
+            const pKeys = Object.keys(globalPertemuan);
+            if (pKeys.length === 0) {
+                activePertemuanId = null;
+            } else if (!activePertemuanId || !globalPertemuan[activePertemuanId]) {
+                activePertemuanId = pKeys[pKeys.length - 1]; // Default ke pertemuan terbaru
+            }
+            renderAbsensiUI();
+        });
+        onValue(absensiRef, (snap) => { globalAbsen = snap.val() || {}; renderAbsensiUI(); });
 
         window.tambahTransaksi = (e) => {
             e.preventDefault();
@@ -503,72 +593,210 @@
         window.tambahPertemuan = () => {
             let namaP = document.getElementById("input-nama-pertemuan").value.trim();
             if(!namaP) return;
-            push(pertemuanRef, { nama: namaP });
+            const newRef = push(pertemuanRef, { nama: namaP });
+            activePertemuanId = newRef.key;
             document.getElementById("input-nama-pertemuan").value = "";
         };
 
         window.toggleHadir = (anggotaId, pertemuanId, status) => {
+            if(!pertemuanId) return;
             const path = `absensi/${anggotaId}/${pertemuanId}`;
             let current = globalAbsen[anggotaId]?.[pertemuanId];
             let newVal = (current === status) ? null : status;
             set(ref(db, path), newVal);
         };
 
+        window.tandaiHadirSemua = () => {
+            if (!activePertemuanId) return;
+            const aKeys = Object.keys(globalAnggota);
+            const updates = {};
+            let count = 0;
+            aKeys.forEach(ak => {
+                if (!globalAbsen[ak]?.[activePertemuanId]) {
+                    updates[`absensi/${ak}/${activePertemuanId}`] = 'H';
+                    count++;
+                }
+            });
+            if (count === 0) {
+                alert("Semua anggota sudah ditandai di pertemuan ini.");
+                return;
+            }
+            update(ref(db), updates);
+        };
+
+        window.pilihPertemuanAktif = (id) => {
+            activePertemuanId = id;
+            renderAbsensiUI();
+        };
+
+        window.gantiPertemuanArah = (dir) => {
+            const pKeys = Object.keys(globalPertemuan);
+            if (pKeys.length === 0) return;
+            let idx = pKeys.indexOf(activePertemuanId);
+            idx = (idx + dir + pKeys.length) % pKeys.length;
+            activePertemuanId = pKeys[idx];
+            renderAbsensiUI();
+        };
+
+        window.setAbsenFilter = (f) => {
+            currentFilter = f;
+            ['all', 'belum', 'H', 'I'].forEach(key => {
+                const btn = document.getElementById(`filter-${key}`);
+                if (btn) {
+                    btn.className = (key === f)
+                        ? "px-3 py-1 rounded-full text-[10px] font-bold bg-emerald-700 text-white whitespace-nowrap"
+                        : "px-3 py-1 rounded-full text-[10px] font-bold bg-slate-100 text-slate-600 whitespace-nowrap";
+                }
+            });
+            renderAbsensiUI();
+        };
+
         window.hapusAnggota = (key) => { if(confirm("Hapus anggota ini?")) remove(ref(db, 'anggota/' + key)); };
-        window.hapusPertemuan = (key) => { if(confirm("Hapus kolom pertemuan ini?")) remove(ref(db, 'pertemuan/' + key)); };
+        window.hapusPertemuan = (key) => { if(confirm("Hapus pertemuan ini beserta datanya?")) remove(ref(db, 'pertemuan/' + key)); };
+        window.hapusPertemuanAktif = () => {
+            if (!activePertemuanId) return;
+            const nama = globalPertemuan[activePertemuanId]?.nama || '';
+            if (confirm(`Hapus pertemuan "${nama}"?`)) {
+                remove(ref(db, 'pertemuan/' + activePertemuanId));
+            }
+        };
         window.hapusData = (key) => { if(confirm("Hapus transaksi ini?")) remove(ref(db, 'transaksi/' + key)); };
         window.hapusJadwal = (key) => { if(confirm("Hapus jadwal ini?")) remove(ref(db, 'jadwal/' + key)); };
 
-        function renderAbsensiTable() {
-            const headerTr = document.getElementById("absensi-header");
-            const bodyTbl = document.getElementById("absensi-body");
-            
-            let pKeys = Object.keys(globalPertemuan);
-            
-            // Build Header
-            let hHtml = `<th class="py-2.5 px-2">Nama Anggota</th>`;
-            pKeys.forEach(pk => {
-                let p = globalPertemuan[pk];
-                hHtml += `<th class="py-2.5 px-1 text-center whitespace-nowrap">${p.nama} <button onclick="window.hapusPertemuan('${pk}')" class="text-red-400">×</button></th>`;
-            });
-            hHtml += `<th class="py-2.5 px-2 text-center">H</th><th class="py-2.5 px-2 text-center">I</th><th class="py-2.5 px-2 text-center"></th>`;
-            headerTr.innerHTML = hHtml;
-
-            // Build Body
-            let bHtml = "";
-            let aKeys = Object.keys(globalAnggota);
-            if(aKeys.length === 0) {
-                bodyTbl.innerHTML = `<tr><td colspan="10" class="text-center py-4 text-slate-400">Belum ada data anggota.</td></tr>`;
-                return;
-            }
+        window.salinRekapWA = () => {
+            const aKeys = Object.keys(globalAnggota);
+            const pName = activePertemuanId ? (globalPertemuan[activePertemuanId]?.nama || '-') : 'Semua';
+            let hadirArr = [], izinArr = [], belumArr = [];
 
             aKeys.forEach(ak => {
-                let anggota = globalAnggota[ak];
-                let totalH = 0, totalI = 0;
+                const nama = globalAnggota[ak].nama;
+                const st = activePertemuanId ? globalAbsen[ak]?.[activePertemuanId] : null;
+                if (st === 'H') hadirArr.push(nama);
+                else if (st === 'I') izinArr.push(nama);
+                else belumArr.push(nama);
+            });
 
-                bHtml += `<tr><td class="py-2.5 px-2 font-bold text-slate-700 whitespace-nowrap">${anggota.nama}</td>`;
-                
-                pKeys.forEach(pk => {
-                    let status = globalAbsen[ak]?.[pk];
-                    if(status === 'H') totalH++;
-                    if(status === 'I') totalI++;
+            let teks = `*REKAP ABSENSI JAMIYYATUL HUJJAJ*\n`;
+            teks += `Pertemuan: *${pName}*\n`;
+            teks += `Total Anggota: ${aKeys.length}\n`;
+            teks += `✅ Hadir: ${hadirArr.length}\n`;
+            teks += `🟡 Izin: ${izinArr.length}\n`;
+            if (belumArr.length > 0) teks += `⚪ Belum: ${belumArr.length}\n`;
+            if (izinArr.length > 0) {
+                teks += `\n*Daftar Izin:*\n` + izinArr.map((n, i) => `${i + 1}. ${n}`).join('\n');
+            }
 
-                    bHtml += `<td class="py-2.5 px-1 text-center">
-                        <div class="flex justify-center gap-1">
-                            <button onclick="window.toggleHadir('${ak}','${pk}','H')" class="w-5 h-5 rounded text-[10px] font-bold ${status === 'H' ? 'bg-emerald-600 text-white shadow' : 'bg-slate-100 text-slate-400'}">H</button>
-                            <button onclick="window.toggleHadir('${ak}','${pk}','I')" class="w-5 h-5 rounded text-[10px] font-bold ${status === 'I' ? 'bg-amber-500 text-white shadow' : 'bg-slate-100 text-slate-400'}">I</button>
-                        </div>
-                    </td>`;
+            navigator.clipboard.writeText(teks).then(() => {
+                alert("Rekap berhasil disalin! Silakan paste di WhatsApp.");
+            }).catch(() => {
+                prompt("Salin manual teks di bawah ini:", teks);
+            });
+        };
+
+        window.renderAbsensiUI = function() {
+            const pKeys = Object.keys(globalPertemuan);
+            const aKeys = Object.keys(globalAnggota);
+            document.getElementById("absen-total-badge").innerText = `${aKeys.length} Anggota`;
+
+            // Update Dropdown Pertemuan
+            const selectEl = document.getElementById("select-pertemuan-aktif");
+            if (pKeys.length === 0) {
+                selectEl.innerHTML = `<option value="">Belum ada pertemuan</option>`;
+            } else {
+                selectEl.innerHTML = pKeys.map(pk =>
+                    `<option value="${pk}" ${pk === activePertemuanId ? 'selected' : ''}>${globalPertemuan[pk].nama}</option>`
+                ).join('');
+            }
+
+            // Hitung Statistik Pertemuan Aktif
+            let hAktif = 0, iAktif = 0, bAktif = 0;
+            aKeys.forEach(ak => {
+                const st = activePertemuanId ? globalAbsen[ak]?.[activePertemuanId] : null;
+                if (st === 'H') hAktif++;
+                else if (st === 'I') iAktif++;
+                else bAktif++;
+            });
+            document.getElementById("stat-hadir-aktif").innerText = hAktif;
+            document.getElementById("stat-izin-aktif").innerText = iAktif;
+            document.getElementById("stat-belum-aktif").innerText = bAktif;
+
+            // Render Daftar Kartu Anggota (Mode Aktif)
+            const cardList = document.getElementById("absensi-card-list");
+            const searchQuery = (document.getElementById("absen-search")?.value || '').toLowerCase();
+            let cardsHtml = "";
+
+            if (aKeys.length === 0) {
+                cardsHtml = `<div class="text-center py-6 text-xs text-slate-400">Belum ada data anggota.</div>`;
+            } else {
+                const filtered = aKeys.filter(ak => {
+                    const nama = globalAnggota[ak].nama.toLowerCase();
+                    if (!nama.includes(searchQuery)) return false;
+                    const st = activePertemuanId ? globalAbsen[ak]?.[activePertemuanId] : null;
+                    if (currentFilter === 'H') return st === 'H';
+                    if (currentFilter === 'I') return st === 'I';
+                    if (currentFilter === 'belum') return !st;
+                    return true;
                 });
 
-                bHtml += `<td class="py-2.5 px-2 text-center font-extrabold text-emerald-700">${totalH}</td>`;
-                bHtml += `<td class="py-2.5 px-2 text-center font-extrabold text-amber-600">${totalI}</td>`;
-                bHtml += `<td class="py-2.5 px-2 text-center"><button onclick="window.hapusAnggota('${ak}')" class="text-red-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>`;
-                bHtml += `</tr>`;
-            });
-            bodyTbl.innerHTML = bHtml;
+                if (filtered.length === 0) {
+                    cardsHtml = `<div class="text-center py-5 text-xs text-slate-400">Tidak ada anggota yang cocok.</div>`;
+                } else {
+                    filtered.forEach(ak => {
+                        const anggota = globalAnggota[ak];
+                        const st = activePertemuanId ? globalAbsen[ak]?.[activePertemuanId] : null;
+                        // Hitung total kehadiran singkat
+                        let tH = 0, tI = 0;
+                        pKeys.forEach(pk => {
+                            if (globalAbsen[ak]?.[pk] === 'H') tH++;
+                            if (globalAbsen[ak]?.[pk] === 'I') tI++;
+                        });
+
+                        cardsHtml += `
+                        <div class="flex items-center justify-between bg-white border ${st === 'H' ? 'border-emerald-200 bg-emerald-50/30' : st === 'I' ? 'border-amber-200 bg-amber-50/30' : 'border-slate-100'} rounded-2xl px-3.5 py-2.5 shadow-sm">
+                            <div class="min-w-0 pr-2">
+                                <p class="text-xs font-bold text-slate-800 truncate">${anggota.nama}</p>
+                                <p class="text-[10px] text-slate-400 font-medium">Total: <span class="text-emerald-700 font-bold">H:${tH}</span> • <span class="text-amber-600 font-bold">I:${tI}</span></p>
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button onclick="window.toggleHadir('${ak}','${activePertemuanId}','H')" ${!activePertemuanId ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${st === 'H' ? 'bg-emerald-600 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-emerald-50'}">H</button>
+                                <button onclick="window.toggleHadir('${ak}','${activePertemuanId}','I')" ${!activePertemuanId ? 'disabled' : ''} class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold transition ${st === 'I' ? 'bg-amber-500 text-white shadow-sm' : 'bg-slate-100 text-slate-500 hover:bg-amber-50'}">I</button>
+                            </div>
+                        </div>`;
+                    });
+                }
+            }
+            cardList.innerHTML = cardsHtml;
+
+            // Render Tabel Rekap (Subtab 2)
+            const rekapBody = document.getElementById("absensi-rekap-body");
+            let rHtml = "";
+            if (aKeys.length === 0) {
+                rHtml = `<tr><td colspan="5" class="text-center py-4 text-slate-400">Belum ada data anggota.</td></tr>`;
+            } else {
+                aKeys.forEach(ak => {
+                    const anggota = globalAnggota[ak];
+                    let totalH = 0, totalI = 0;
+                    pKeys.forEach(pk => {
+                        const s = globalAbsen[ak]?.[pk];
+                        if (s === 'H') totalH++;
+                        if (s === 'I') totalI++;
+                    });
+                    const totalP = pKeys.length;
+                    const persen = totalP > 0 ? Math.round((totalH / totalP) * 100) : 0;
+
+                    rHtml += `<tr>
+                        <td class="py-2.5 px-2 font-bold text-slate-700">${anggota.nama}</td>
+                        <td class="py-2.5 px-1 text-center font-extrabold text-emerald-700">${totalH}</td>
+                        <td class="py-2.5 px-1 text-center font-extrabold text-amber-600">${totalI}</td>
+                        <td class="py-2.5 px-1 text-center text-[10px] font-bold ${persen >= 75 ? 'text-emerald-700' : 'text-slate-500'}">${persen}%</td>
+                        <td class="py-2.5 px-1 text-center"><button onclick="window.hapusAnggota('${ak}')" class="text-red-400 hover:text-red-600"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button></td>
+                    </tr>`;
+                });
+            }
+            rekapBody.innerHTML = rHtml;
+
             lucide.createIcons();
-        }
+        };
     </script>
 
     <script>
@@ -591,6 +819,25 @@
             });
             document.getElementById(`tab-${tabName}`).classList.remove("hidden");
             document.getElementById(`nav-btn-${tabName}`).className = "flex flex-col items-center justify-center space-y-1 text-emerald-700 font-bold text-[11px]";
+        }
+
+        function switchAbsensiSubtab(sub) {
+            const aktifView = document.getElementById('absensi-view-aktif');
+            const rekapView = document.getElementById('absensi-view-rekap');
+            const aktifBtn = document.getElementById('subtab-absen-btn');
+            const rekapBtn = document.getElementById('subtab-rekap-btn');
+
+            if (sub === 'aktif') {
+                aktifView.classList.remove('hidden');
+                rekapView.classList.add('hidden');
+                aktifBtn.className = "py-2 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition";
+                rekapBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-emerald-700 transition";
+            } else {
+                aktifView.classList.add('hidden');
+                rekapView.classList.remove('hidden');
+                rekapBtn.className = "py-2 rounded-lg text-xs font-bold bg-white text-emerald-800 shadow-sm transition";
+                aktifBtn.className = "py-2 rounded-lg text-xs font-bold text-slate-500 hover:text-emerald-700 transition";
+            }
         }
 
         function formatRp(angka) { return "Rp " + angka.toLocaleString("id-ID"); }
